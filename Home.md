@@ -26,6 +26,16 @@ For questions, discussion, and help:
 
 # Updates
 
+## 1-Feb-2025
+
+* Changed the calibration Z start to 15.0 from 5.0. This significantly improves accuracy in the 5-10mm range, which is helpful for doing QGL or Z-Tilt adjustments higher up off the build plate in case drastic adjustments are needed. It's recommended to recalibrate, but not necessary. There is no need to recalibrate a separate tap drive current, if you have one.
+* Added support for Mellow Fly boards. Use `sensor_type: mellow_fly`. _If you already already using a Mellow Fly board with the generic ldc1612 sensor type, you must recalibrate if you switch your sensor type! Don't home Z without recalibrating!_
+* Improved `PROBE_EDDY_NG_PROBE_ACCURACY` to do something useful and report useful results. This command this will run a probe every 0.5mm starting from `Z` (5.0 by default) down to 0.5mm and report results.
+* Introduced `write_tap_plot` boolean config, to disable writing the plot if desired. Computing the plot takes a few seconds on underpowered CPUs.
+* Fixed `Already sampling!` error after a failed QGL.
+* Fixed a miscalculation for LDC settle time, which could cause the sensor to occasionally incorrectly report sensor errors.
+* Fixed old-API `run_probe` return value (for Kalico)
+
 ## 28-Jan-2025
 
 * Made `butter` mode the default. `scipy` is not required to use it as long as the filter parameters are kept to the default, and the data rate is 250 (default) or 500. To use the previous detection mode, set `tap_mode: wma`, though there should be little reason to do so. If you have a tuned threshold, consider starting from the default (250) and re-tuning.
@@ -271,7 +281,11 @@ If you see `raw: 0x0` then no data's coming through yet. Give it a sec and try `
 
 The sensor must be calibrated before it can be used for homing or tapping.
 
-Start by homing XY: `G28 XY`
+Start by homing XY:
+```
+G28 X Y
+```
+(make sure you have a space between X and Y)
 
 Move your toolhead to the center or to some convenient paper-calibration position. Start calibration with:
 
@@ -323,13 +337,13 @@ Now, run `SAVE_CONFIG`.
 
 You should now verify a few things:
 
-1. `PROBE_ACCURACY` should work fine, and should report back a fairly accurate probe.
+1. `PROBE_EDDY_NG_PROBE_STATIC` should give pretty accurate values when you move your toolhead to the 1-3mm range, and mostly accurate up to 5mm.
 
-2. `QUAD_GANTRY_LEVEL` should succeed. If it doesn't, verify that `horizontal_move_z` matches the `home_trigger_height` (default 2.0).
+2. `PROBE_EDDY_NG_PROBE_ACCURACY` should work fine, and should report back a fairly accurate probe.
 
-3. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed. If it doesn't, verify that `horizontal_move_z` matches `home_trigger_height`.
+3. `QUAD_GANTRY_LEVEL` should succeed. If it doesn't, verify that `horizontal_move_z` matches the `home_trigger_height` (default 2.0).
 
-4. `PROBE_EDDY_NG_PROBE_STATIC` should give pretty accurate values in the 1-3mm range, and mostly accurate up to 5mm.
+4. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed. If it doesn't, verify that `horizontal_move_z` matches `home_trigger_height`.
 
 --------
 
