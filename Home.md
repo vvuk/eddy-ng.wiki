@@ -14,7 +14,7 @@ _eddy-ng_ improves the Eddy current probe support in Klipper to add accurate Z-o
 
 This means that there will be nozzle-to-bed contact during step 3. The max limit of this contact is configurable; by default, it is _at most_ z=-0.250. This is not any worse than manually setting Z and stepping down one notch too far, and in general successful taps will not go beyond -0.100 or so.
 
-⚠️ > This is at "late beta" stage. There may be problems, but it has been tested successfully on many printers by many users. Please report issues using the links below if you run into problems!
+> ⚠️ This is at "late beta" stage. There may be problems, but it has been tested successfully on many printers by many users. Please report issues using the links below if you run into problems!
 
 To set things up, you'll need to be comfortable adding new files to your Klipper installation and re-flashing your sensor device or toolhead with updated firmware. If your current version of Klipper is too old, you may need to move to a newer version which may require reflashing the rest of your devices.
 
