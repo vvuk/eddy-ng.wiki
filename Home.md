@@ -1,7 +1,4 @@
-<center>
-    
-![eddy-ng](https://hackmd.io/_uploads/SJRXqFVvye.jpg)
-</center>
+<img align="left" alt="eddy-ng" src="https://github.com/user-attachments/assets/b4fe8581-0d81-40e6-a82c-b0a96e82b1f9" width="150px"> 
 
 # eddy-ng
 
@@ -16,13 +13,13 @@ This means that there will be nozzle-to-bed contact during step 3. The max limit
 
 > ⚠️ This is at "late beta" stage. There may be problems, but it has been tested successfully on many printers by many users. Please report issues using the links below if you run into problems!
 
-To set things up, you'll need to be comfortable adding new files to your Klipper installation and re-flashing your sensor device or toolhead with updated firmware. If your current version of Klipper is too old, you may need to move to a newer version which may require reflashing the rest of your devices.
+> 🛑 Make sure that you read the "quad_gantry_level"/"z_tilt_adjust" sections of configuration below. Failure to set this up can cause your toolhead to crash into your build plate during these operations!
+
+You'll need to be comfortable adding new files to your Klipper installation and re-flashing your sensor device or toolhead with updated firmware. If your current version of Klipper is too old, you may need to move to a newer version which may require reflashing the rest of your devices.
 
 ### Questions, Discussion, Help
 
-For questions, discussion, and help:
-  * Best: [This thread on the Sovol discord](https://discord.com/channels/788873913953157131/1322806494714003556)
-  * File issues in [the eddy-ng github repo](https://github.com/vvuk/eddy-ng/issues)
+For questions, discussion, and help please create a [post in this forum on Discord](https://discord.com/channels/788873913953157131/1336451592752464023) (Hosted on the Sovol Printers discord, but there's nothing Sovol-specific here). You can also file issues in [the eddy-ng github repo](https://github.com/vvuk/eddy-ng/issues)
 
 # Updates
 
@@ -54,9 +51,9 @@ For questions, discussion, and help:
 A printer running recent Klipper (using Python 3.x).
 
 This should work on any LDC1612-based Eddy current probe. It has been tested:
-  * BTT Eddy Duo (Note: CAN not tested)
+  * BTT Eddy Duo (Note: CAN not tested, but should work)
   * BTT Eddy Coil
-  * Cartographer (v3) (Note: CAN not tested)
+  * Cartographer (v3) (Note: CAN not tested, but should work)
   * Mellow FLY
 
 It should work with any LDC1612-based probe (Cartographer, Mellow Fly Pro, etc.) with additional configuration, some of which will need to be made in the code and some that can be made in config files.
@@ -66,30 +63,57 @@ Tap functionality and accuracy are highly sensitive to the distance between the 
 
 The sample size for this is small, so please give things a try even if your sensor is not at this height. Docs below will give you ways to diagnose whether things are working and how well.
 
-I've remixed [a mount for the Sovol SV08 stock toolhead](https://www.printables.com/model/1147774-sovol-sv08-btt-eddy-mount-for-tap).
+Known good working mounts are listed below.
+  * Sovol SV08 stock toolhead:
+    * [Vlad's hacky mount](https://www.printables.com/model/1147774-sovol-sv08-btt-eddy-mount-for-tap)
+    * [Rappetor's mount (low version only)](https://www.printables.com/model/968900-sovol-sv08-btt-eddy-mount)
 
 # Klipper setup
 
-## Using the `install.sh` script
+Clone this repository and run the install script:
 
-## Using my full Klipper repository
+```
+cd ~
+git clone https://github.com/vvuk/eddy-ng
+```
 
-[My repository](http://github.com/vvuk/klipper) is a fairly recent Klipper. It's easiest to use it directly if you're already on a version of Klipper that's close to recent. You can do this by adding my repository as a remote and checking out the branch:
+2. Run the install script:
+
+```
+cd ~/eddy-ng
+./install.sh
+```
+
+(If your klipper isn't installed in `~/klipper`, provide the path as the first argument, i.e. `./install.sh ~/my-klipper`.)
+
+## Updating
+
+Run a `git pull` and then run `./install.sh` again:
+
+```
+cd ~/eddy-ng
+git pull
+./install.sh
+```
+
+## Updating klipper
+
+If you experience problems with updating Klipper via git commands after installing, clear out the changes made first:
 
 ```
 cd ~/klipper
-git remote add vlad-eddy http://github.com/vvuk/klipper
-git fetch vlad-eddy
-git checkout vlad/eddy-ng
+git restore src/Makefile klippy/extras/bed_mesh.py
 ```
 
-Updates will just involve `git pull`. The original Eddy support in Klipper is retained (largely) unchanged. After moving to this Klipper branch, you will need to flash your probe. Once you do that, you should check that everything works on your printer with your current configuration (in other words, without making any config changes). If everything works as it did previously, you can proceed to migrating to `probe_eddy_ng`.
+And then update Klipper. Run `install.sh` again after updating.
+
+## Moving from the full repository
+
+If you have already set this up using my full Klipper repository, simply `git checkout master` (or whatever Klipper branch you'd like to use -- you can use KAIUH for this as well) to revert back to the normal Klipper repo, and then follow the `install.sh` instructions as described above.
 
 ## Installing `plotly` and `scipy` (highly recommended)
 
-If you install `plotly` in your klipper python venv, some very helpful graphs will be generated that can help you (and me) diagnose issues. Installing `scipy` adds more detail to the plot and allows for more filter configuration.
-
-Often this is as simple as:
+If you install `plotly` in your klipper python venv, some very helpful graphs will be generated that can help you (and me) diagnose issues. Installing `scipy` adds more detail to the plot and allows for more filter configuration. Often this is as simple as:
 
 ```
 ~/klippy-env/bin/pip3 install plotly scipy
@@ -99,22 +123,9 @@ Often this is as simple as:
 
 Graphs are generated in `/tmp` -- it's handy to start a web server there by running `cd /tmp ; python3 -m http.server` so that you can just reload graphs as they're generated. This server listens on port 8000 by default, so for example a tap graph would be at `http://your-printer:8000/tap.html`
 
-## Integrating into your own Klipper version (not recommended)
-
-There are no guarantees that this will work if you try to copy things into your own Klipper. But if you'd like to try, assuming your Klipper is similarly recent, you will need to copy in:
-  * `src/ldc1612_ng.c`
-  * `klippy/extras/probe_eddy_ng.py`, `klippy/extras/ldc1612_ng.py`
-  * you will need to edit two files:
-    * `src/Makefile`: add `sensor_ldc1612_ng.c` to the end of the `src..LDC1612` line
-    * `klippy/extras/bed_mesh.py`: search for the `can_scan = ...` line and change it to `can_scan = "eddy" in probe_name`
-
-Note that this will work only for BTT Eddy. Cartographer needs additional code changes, and so using this branch is recommended. Build and flash your BTT Eddy like normal. If you were previously on a wildly different Klipper you may need to flash the rest of your MCUs.
-
 --------
 
 # Configuration
-
-There's a configuration reference at the top of [`klippy/extras/probe_eddy_ng.py`](https://github.com/vvuk/klipper/blob/035ae1df3d5a326dc2233f289549cd133dcf68b6/klippy/extras/probe_eddy_ng.py#L105). Many values are configurable.
 
 ## Probe setup
 
@@ -210,7 +221,7 @@ The probe must be over the bed when you home Z. Ensure you have `safe_z_home`, `
 
 ### `quad_gantry_level`
 
-This works best when `horizontal_move_z` is set to `2.0` (or whatever your `home_trigger_height` is). However, the bed may be more than 2mm askew. Add this macro in order to do an initial QGL higher up, and then go down for more accuracy. (Thank you to the Mellow folks for [this suggestion in their docs](https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/1612#quad_gantry_level-bed-probing-optimization)!)
+This works best when `horizontal_move_z` is set to `2.0` (or whatever your `home_trigger_height` is). However, the bed may be more than 2mm askew, and if it is, this will cause the nozzle to dig into the bed. Add this macro in order to do an initial QGL higher up, and then go down for more accuracy. (Thank you to the Mellow folks for [this suggestion in their docs](https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/1612#quad_gantry_level-bed-probing-optimization)!)
 
 ```
 [gcode_macro QUAD_GANTRY_LEVEL]
@@ -219,9 +230,7 @@ gcode:
     SAVE_GCODE_STATE NAME=STATE_QGL
     BED_MESH_CLEAR
     {% if not printer.quad_gantry_level.applied %}
-    # Note! Replace this 5 with whatever you want the coarse QGL to happen at.
-    # BTT Eddy should keep 5, Mellow Fly/Cartographer can use 10
-    _QUAD_GANTRY_LEVEL horizontal_move_z=5 retry_tolerance=1       
+    _QUAD_GANTRY_LEVEL horizontal_move_z=10 retry_tolerance=2      
     {% endif %}
     _QUAD_GANTRY_LEVEL horizontal_move_z=2
     # G28 Z
@@ -240,9 +249,7 @@ gcode:
     SAVE_GCODE_STATE NAME=STATE_Z_TILT
     BED_MESH_CLEAR
     {% if not printer.z_tilt.applied %}
-    # Note! Replace this 5 with whatever you want the coarse QGL to happen at.
-    # BTT Eddy should keep 5, Mellow Fly/Cartographer can use 10
-    _Z_TILT_ADJUST horizontal_move_z=5 retry_tolerance=1
+    _Z_TILT_ADJUST horizontal_move_z=10 retry_tolerance=2
     {% endif %}
     _Z_TILT_ADJUST horizontal_move_z=2
     # G28 Z
@@ -251,7 +258,7 @@ gcode:
 
 ### `bed_mesh`
 
-`bed_mesh` will work best with `horizontal_move_z` to `2.0`. This parameter sets the height that bed meshing is done at, and if it's the same as the `home_trigger_height`, the sensor does will not need to move up and down whther rapid scan is used or not for the mesh. There is no advantage to moving the toolhead up and down when probing with Eddy current probes; in fact, it likely reduces precision.
+`bed_mesh` will work best with `horizontal_move_z` to `2.0`. This parameter sets the height that bed meshing is done at, and if it's the same as the `home_trigger_height`, the sensor does will not need to move up and down whether rapid scan is used or not for the mesh. There is no advantage to moving the toolhead up and down when probing with Eddy current probes; in fact, it likely reduces precision.
 
 --------
 
@@ -614,18 +621,6 @@ The configuration options and their default values are listed here. The most up 
 * `tap_samples: 3` - The number of tap samples to consider when computing the tap offset.
 * `tap_max_samples: 5` - The maximum number of tap samples to take before giving up.
 * `tap_samples_stddev: 0.025` - The maximum standard deviation any `tap_samples` count samples must have in order to be considered. In other words, with the default configuration, 3 taps will be taken (`tap_samples`). If they have less than `tap_samples_stddev`, their average will be used. If they do not, additional taps will be taken up to `tap_max_samples` until a group of 3 samples has a low enough standard deviation.
-
-### Less-Frequent Configuration
-
-(There shouldn't be much reason to change these values)
-
-* `home_trigger_safe_start_offset: 1.0` - The amount higher than the `home_trigger_height` the probe needs to pass through in order to allow homing to trigger. For example, if the trigger height is 2.0, and the start offset is 1.0, then homing will abort if the sensor detects the toolhead started below 3.0mm. In normal operation, the toolhead will automatically move above this point before homing starts.
-* `home_trigger_safe_time_offset: 0.100` - The amount of time that must elapse after homing starts with the toolhead above the safe_start_offset. This is to make sure there are some sensor readings above the safe_start_offset, to ensure homing doesn't begin with the toolhead too low.
-* `scan_sample_time: 0.100` - When probing multiple points (not rapid scan), how long to sample for at each probe point, after a `scan_sample_time_delay` delay. The total dwell time at each probe point is `scan_sample_time` + `scan_sample_time_delay`.
-* `scan_sample_time_delay: 0.050` - When probing multiple points (not rapid scan), how long to delay at each probe point before the `scan_sample_time` kicks in. During this period sensor values are ignored.
-* `calibration_points: 150` - Number of points to save for calibration.
-* `tap_butter_lowcut: 5.0`, `tap_butter_highcut: 25.0`, `tap_butter_order: 1` - Configuration for the Butterworth bandpass filter used for `butter` tap mode.
-* `allow_unsafe: false` - Remove some safety checks (like allowing a 0,0 probe offset, and allowing too high or too low calibration ranges), largely for testing and development
 
 ## Commands
 
