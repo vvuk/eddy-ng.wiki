@@ -19,7 +19,9 @@ You'll need to be comfortable adding new files to your Klipper installation and 
 
 ### Questions, Discussion, Help
 
-For questions, discussion, and help please create a [post in this forum on Discord](https://discord.com/channels/788873913953157131/1336451592752464023) (Hosted on the Sovol Printers discord, but there's nothing Sovol-specific here). You can also file issues in [the eddy-ng github repo](https://github.com/vvuk/eddy-ng/issues)
+Questions? Come ask on the [Sovol Printers Discord](https://discord.gg/djhnkDR2JN) in the [eddy-ng forum](https://discord.com/channels/788873913953157131/1336451592752464023). (You must join the server first before that link will work -- there's nothing Sovol specific in eddy-ng, but that's where this started out at!)
+
+You can also file issues in [the eddy-ng github repo](https://github.com/vvuk/eddy-ng/issues), though more people are available to help on Discord.
 
 # Updates
 
