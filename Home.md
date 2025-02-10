@@ -11,8 +11,6 @@ _eddy-ng_ improves the Eddy current probe support in Klipper to add accurate Z-o
 
 This means that there will be nozzle-to-bed contact during step 3. The max limit of this contact is configurable; by default, it is _at most_ z=-0.250. This is not any worse than manually setting Z and stepping down one notch too far, and in general successful taps will not go beyond -0.100 or so.
 
-> ⚠️ This is at "late beta" stage. There may be problems, but it has been tested successfully on many printers by many users. Please report issues using the links below if you run into problems!
-
 > 🛑 Make sure that you read the "quad_gantry_level"/"z_tilt_adjust" sections of configuration below. Failure to set this up can cause your toolhead to crash into your build plate during these operations!
 
 You'll need to be comfortable adding new files to your Klipper installation and re-flashing your sensor device or toolhead with updated firmware. If your current version of Klipper is too old, you may need to move to a newer version which may require reflashing the rest of your devices.
@@ -329,7 +327,7 @@ PROBE_EDDY_NG_CALIBRATE
 
 You can do this cold. You don't have to be super precise here -- it doesn't have to be the perfect friction feel of the paper. Just "good enough" is fine.
 
-The calibration process writes out `/tmp/eddy-calibrate.csv` -- this file is useful for debugging. If you installed Plotly as recommended above, you will also have `/tmp/eddy-calibrate.html` that you can open with a web browser for an interactive graph.
+The calibration process writes out `/tmp/eddy-calibration.csv` -- this file is useful for debugging. If you installed Plotly as recommended above, you will also have `/tmp/eddy-calibration.html` that you can open with a web browser for an interactive graph.
 
 Calibration will print out some useful values:
 
@@ -660,7 +658,7 @@ The configuration options and their default values are listed here. The most up 
   * `Z_TARGET=` - The Z target to calibrate down to
   * `SPEED=` - The speed at which to move the toolhead down (generally no need to change)
   * `LIFT_SPEED=` - The speed at which to move the toolhead up (generally no need to change)
-* `PROBE_EDDY_NG_CLEAR_CALIBATION` - Delete a saved calibration.
+* `PROBE_EDDY_NG_CLEAR_CALIBRATION` - Delete a saved calibration.
   * `DRIVE_CURRENT=` - What drive current to clear. If not specified, all calibration will be cleared.
 * `PROBE_EDDY_NG_PROBE` - Probe the height using the sensor, moving the sensor to `home_trigger_height` first.
   * `DURATION=` - How long to capture samples for
