@@ -25,6 +25,11 @@ You can also file issues in [the eddy-ng github repo](https://github.com/vvuk/ed
 
 # Updates
 
+## 8-Feb-2025
+
+* Introduced `EDDY_NG_SETUP`, which attempts to set up and calibrate both homing and tap configurations automatically. If it doesn't work, the regular process can be used.
+* `EDDY_NG_PROBE_STATIC` with `HOME_Z=1` will no longer print the probe results to the console. (This is typically used during homing, and the results are not very meaningful to view in the middle of homing.)
+
 ## 1-Feb-2025
 
 * Changed the calibration Z start to 15.0 from 5.0. This significantly improves accuracy in the 5-10mm range, which is helpful for doing QGL or Z-Tilt adjustments higher up off the build plate in case drastic adjustments are needed. It's recommended to recalibrate, but not necessary. There is no need to recalibrate a separate tap drive current, if you have one.
@@ -133,7 +138,9 @@ Graphs are generated in `/tmp` -- it's handy to start a web server there by runn
 
 ### Using BTT Eddy
 
-When setting up BTT Eddy USB/CAN, here is a sample configuration:
+You will need to rebuild the firmware and re-flash your Eddy. You can [follow the Compiling Firmware instructions here](https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware), *but skip the `git checkout master` part*.
+
+A sample configuration is below:
 
 ```
 # For Eddy USB/Duo, include the mcu and temperature sensor sections.
@@ -296,6 +303,24 @@ G28 X Y
 ```
 (make sure you have a space between X and Y)
 
+Move your toolhead to the center or to some convenient paper-calibration position. Start the setup process with:
+
+```
+PROBE_EDDY_NG_SETUP
+```
+
+If everything succeeds, jump down to "Post Calibration" below. Otherwise, you may need to do manual calibration. You may also need to do manual calibration if you need to choose specific drive currents if the ones chosen by setup are not appropriate.
+
+## Manual Calibration
+
+The sensor must be calibrated before it can be used for homing or tapping.
+
+Start by homing XY:
+```
+G28 X Y
+```
+(make sure you have a space between X and Y)
+
 Move your toolhead to the center or to some convenient paper-calibration position. Start calibration with:
 
 ```
@@ -315,6 +340,8 @@ Calibration for drive current 26: height: 0.005 to 4.995, freq spread 2.12% (max
 This is a good result. On a BTT Eddy, you'll probably see `height: 0.040 to 4.995` (or some other values that don't quite go down to 0.0). That's fine.
 
 Calibration failed? Jump down to troubleshooting.
+
+## Post Calibration
 
 If everything completes successfully, don't save yet! First, test things out:
 
