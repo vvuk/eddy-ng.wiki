@@ -378,9 +378,9 @@ You should now verify a few things:
 
 2. `PROBE_EDDY_NG_PROBE_ACCURACY` should work fine, and should report back a fairly accurate probe.
 
-3. `QUAD_GANTRY_LEVEL` should succeed. If it doesn't, verify that `horizontal_move_z` matches the `home_trigger_height` (default 2.0).
+3. Make sure you have `QUAD_GANTRY_LEVEL` set up according to the instructions in this document to avoid potential nozzle crashes, then check that `QUAD_GANTRY_LEVEL` succeeds.
 
-4. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed. If it doesn't, verify that `horizontal_move_z` matches `home_trigger_height`.
+4. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed.
 
 --------
 
