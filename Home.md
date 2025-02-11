@@ -228,7 +228,9 @@ The probe must be over the bed when you home Z. Ensure you have `safe_z_home`, `
 
 ### `quad_gantry_level`
 
-This works best when `horizontal_move_z` is set to `2.0` (or whatever your `home_trigger_height` is). However, the bed may be more than 2mm askew, and if it is, this will cause the nozzle to dig into the bed. Add this macro in order to do an initial QGL higher up, and then go down for more accuracy. (Thank you to the Mellow folks for [this suggestion in their docs](https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/1612#quad_gantry_level-bed-probing-optimization)!)
+Quad gantry leveling will take place at whatever value `horizontal_move_z` is set to, which by Klipper default is 10mm. This is rather high, and precision won't be great. However, because the toolhead will move to the QGL points at this height, using a low value risks the nozzle crashing into the bed if the gantry is very askew.
+
+In order to work around this, it's best to do QGL in two stages: once at a high height (5-10mm) to correct any major issues, and then finish with a low (2mm) QGL to more precisely tune it. The below macro does this. (Thank you to the Mellow folks for [this suggestion in their docs](https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/1612#quad_gantry_level-bed-probing-optimization)!)
 
 ```
 [gcode_macro QUAD_GANTRY_LEVEL]
@@ -236,18 +238,20 @@ rename_existing: _QUAD_GANTRY_LEVEL
 gcode:
     SAVE_GCODE_STATE NAME=STATE_QGL
     BED_MESH_CLEAR
+    # if QGL has not been done yet, do two rounds at 10mm height first
+    # to correct any major skew
     {% if not printer.quad_gantry_level.applied %}
     _QUAD_GANTRY_LEVEL horizontal_move_z=10 retry_tolerance=2      
     {% endif %}
+    # Finish off with a low QGL for precision
     _QUAD_GANTRY_LEVEL horizontal_move_z=2
-    # G28 Z
     RESTORE_GCODE_STATE NAME=STATE_QGL
 
 ```
 
 ### `z_tilt_adjust`
 
-Like `quad_gantry_level`, this works best with `horizontal_move_z` set to `2.0`. The following macro will first do a coarse tilt adjust, and then a fine tuned one at a more accurate level.
+Like `quad_gantry_level`, this adjustment will take place at whatever `horizontal_move_z` is set to. If Z Tilt has not been done yet, using too low of a value may cause the toolhead to crash into the bed if there is significant skew. The following macro will first do a coarse tilt adjust, and then a fine tuned one at a more accurate level.
 
 ```
 [gcode_macro Z_TILT_ADJUST]
@@ -259,13 +263,12 @@ gcode:
     _Z_TILT_ADJUST horizontal_move_z=10 retry_tolerance=2
     {% endif %}
     _Z_TILT_ADJUST horizontal_move_z=2
-    # G28 Z
     RESTORE_GCODE_STATE NAME=STATE_Z_TILT
 ```
 
 ### `bed_mesh`
 
-`bed_mesh` will work best with `horizontal_move_z` to `2.0`. This parameter sets the height that bed meshing is done at, and if it's the same as the `home_trigger_height`, the sensor does will not need to move up and down whether rapid scan is used or not for the mesh. There is no advantage to moving the toolhead up and down when probing with Eddy current probes; in fact, it likely reduces precision.
+`bed_mesh` will work best with `horizontal_move_z` to `2.0`. This parameter sets the height that bed meshing is done at, and if it's a fairly low value with good precision. There is no retraction and Z movement with eddy probes, as scanning can be done at any height. There is no advantage to moving the toolhead up and down when probing with Eddy current probes; in fact, it likely reduces precision.
 
 --------
 
