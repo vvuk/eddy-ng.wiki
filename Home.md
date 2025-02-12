@@ -310,11 +310,13 @@ G28 X Y
 ```
 (make sure you have a space between X and Y)
 
-Move your toolhead to the center or to some convenient paper-calibration position. Start the setup process with:
+Heat your bed to 50-60C or so. This helps with setup finding values that will work across temperatures; in some situations, setup can find a configuration that works while cold, but not when warmed up. Move your toolhead to the center or to some convenient paper-calibration position. Start the setup process with:
 
 ```
 PROBE_EDDY_NG_SETUP
 ```
+
+This will have you set a manual Z and then try to find setup parameters. You don't have to be super precise with the paper test, just "good enough" is fine.
 
 If everything succeeds, jump down to "Post Calibration" below. Otherwise, you may need to do manual calibration. You may also need to do manual calibration if you need to choose specific drive currents if the ones chosen by setup are not appropriate.
 
@@ -334,7 +336,7 @@ Move your toolhead to the center or to some convenient paper-calibration positio
 PROBE_EDDY_NG_CALIBRATE
 ```
 
-You can do this cold. You don't have to be super precise here -- it doesn't have to be the perfect friction feel of the paper. Just "good enough" is fine.
+Do this with the bed warm, 50-60C should be sufficient. It can also be done cold, but there are scenarios where the sensor will be unable to detect the bed at warmer temperatures and this will help sort those out before you get to a print. You don't have to be super precise with the paper test -- it doesn't have to be the perfect friction feel of the paper. Just "good enough" is fine.
 
 The calibration process writes out `/tmp/eddy-calibration.csv` -- this file is useful for debugging. If you installed Plotly as recommended above, you will also have `/tmp/eddy-calibration.html` that you can open with a web browser for an interactive graph.
 
