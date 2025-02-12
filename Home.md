@@ -23,6 +23,11 @@ You can also file issues in [the eddy-ng github repo](https://github.com/vvuk/ed
 
 # Updates
 
+## 11-Feb-2025
+
+* Fixed a bug that would cause tap to be detected later than it should. The value is the same, but the toolhead was moving more than it needed to be.
+* Properly update `last_probe_value` status value, which is accessible to macros after a `EDDY_NG_PROBE`/`EDDY_NG_PROBE_STATIC` command.
+
 ## 8-Feb-2025
 
 * Introduced `EDDY_NG_SETUP`, which attempts to set up and calibrate both homing and tap configurations automatically. If it doesn't work, the regular process can be used.
@@ -64,7 +69,7 @@ This should work on any LDC1612-based Eddy current probe. It has been tested:
 It should work with any LDC1612-based probe (Cartographer, Mellow Fly Pro, etc.) with additional configuration, some of which will need to be made in the code and some that can be made in config files.
 
 ## Probe location
-Tap functionality and accuracy are highly sensitive to the distance between the probe coil and the tip of the nozzle. Best success seems to be with coil of a BTT Eddy mounted at about 2.95mm above the tip of the nozzle. 
+Tap functionality and accuracy are highly sensitive to the distance between the probe coil and the tip of the nozzle. Best success seems to be with the coil of a BTT Eddy mounted at about 2.95mm above the tip of the nozzle. Note that this refers to the _bottom of the coil PCB_, not the bottom of the case. (The case wall is about 1.2mm thick.)
 
 The sample size for this is small, so please give things a try even if your sensor is not at this height. Docs below will give you ways to diagnose whether things are working and how well.
 
@@ -72,6 +77,7 @@ Known good working mounts are listed below.
   * Sovol SV08 stock toolhead:
     * [Vlad's hacky mount](https://www.printables.com/model/1147774-sovol-sv08-btt-eddy-mount-for-tap)
     * [Rappetor's mount (low version only)](https://www.printables.com/model/968900-sovol-sv08-btt-eddy-mount)
+    * [HVFdesigns' nice minimal SV08 mount](https://makerworld.com/en/models/972760#profileId-944824)
 
 # Klipper setup
 
