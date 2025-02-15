@@ -17,7 +17,7 @@ You'll need to be comfortable adding new files to your Klipper installation and 
 
 ### Questions, Discussion, Help
 
-Questions? Come ask on the Sovol 3D Printers Discord, you can find that one under discover tab in Discord -> "Sovol 3d Printers", in the eddy-ng forum. (Nothing Sovol-specific in `eddy-ng`, just where all this work started!)
+Questions? Come ask on the Sovol 3D Printers Discord, you can find that one under discover tab in Discord -> "Sovol 3d Printers" and then the "eddy-ng" forum (Nothing Sovol-specific in `eddy-ng`, just where all this work started!)
 
 You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk/eddy-ng/issues).
 
