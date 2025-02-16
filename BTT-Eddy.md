@@ -1,5 +1,3 @@
-## BTT Eddy
-
 `eddy-ng` supports the BTT Eddy well. Because of the compact size of the Eddy, it's easier to use it on many toolheads. The downside is that the compact coil size makes it more difficult to calibrate, especially for tap. However, once calibrated, it works very well.
 
 You will need to rebuild the Klipper firmware after installing `eddy-ng` and re-flash your Eddy. You can [follow the Compiling Firmware instructions here](https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware), *but skip the `git checkout master` part*.
