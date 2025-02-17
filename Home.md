@@ -442,7 +442,7 @@ When the toolhead comes into contact with the build plate and the steppers keep 
 tap_adjust_z: 0.025
 ```
 
-You can figure out this value by doing a `TAP`, and then a `MANUAL_PROBE`. Note the value you choose. Repeat `TAP`/`MANUAL_PROBE` a few times -- ideally the number will be consistent. That number becomes your `tap_adjust_z`. You can set this value at runtime using a command like  `PROBE_EDDY_NG_SET_TAP_ADJUST_Z VALUE=0.050` -- this is useful if you want different `tap_adjust_z` values for different materials, as you can include this in your slicer or start print.
+You can figure out this value by doing a `TAP`, then manually moving the toolhead to 0.0 with a piece of paper underneath it. If it's too tight, move the toolhead up a bit until you get to what feels good to you for a first layer (don't forget to move up a bit higher and then back down to compensate for backlash). Once you get to what feels good, your Z position is your `tap_adjust_z`. You can set this value in your config or override it at runtime using a command like `PROBE_EDDY_NG_SET_TAP_ADJUST_Z VALUE=0.050`. This is useful if you want different `tap_adjust_z` values for different materials, as you can include this in your slicer or start print.
 
 ### Adjusting the Tap Threshold
 
