@@ -244,10 +244,9 @@ rename_existing: _QUAD_GANTRY_LEVEL
 gcode:
     SAVE_GCODE_STATE NAME=STATE_QGL
     BED_MESH_CLEAR
-    # if QGL has not been done yet, do two rounds at 10mm height first
-    # to correct any major skew
+    # if QGL has not been done yet, correct for any major skew first
     {% if not printer.quad_gantry_level.applied %}
-    _QUAD_GANTRY_LEVEL horizontal_move_z=10 retry_tolerance=2      
+    _QUAD_GANTRY_LEVEL horizontal_move_z=10 retry_tolerance=1      
     {% endif %}
     # Finish off with a low QGL for precision
     _QUAD_GANTRY_LEVEL horizontal_move_z=2
@@ -266,7 +265,7 @@ gcode:
     SAVE_GCODE_STATE NAME=STATE_Z_TILT
     BED_MESH_CLEAR
     {% if not printer.z_tilt.applied %}
-    _Z_TILT_ADJUST horizontal_move_z=10 retry_tolerance=2
+    _Z_TILT_ADJUST horizontal_move_z=10 retry_tolerance=1
     {% endif %}
     _Z_TILT_ADJUST horizontal_move_z=2
     RESTORE_GCODE_STATE NAME=STATE_Z_TILT
