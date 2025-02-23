@@ -23,6 +23,13 @@ You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk
 
 # Updates
 
+## 22-Feb-2025
+
+* Added `HOME_Z=1` optional parameter to `TAP`. If set, tap will now home the Z axis to the computed tap position instead of setting a G-Code offset.
+* Support Z offset modifying and saving. After a tap (with or without `HOME_Z=1`), if the Z offset is manually modified, calling `Z_OFFSET_APPLY_PROBE` (via the save icons in Mainsail/Fluidd) will update `tap_adjust_z`.
+* Added `max_errors` configuration to allow changing the number of sequential sensor errors that are to be ignored, instead of aborting the operation. The default is 0, meaning that any sensor error will abort tap/homing (this was the previous behaviour).
+* Wiki documentation updates will follow.
+
 ## 11-Feb-2025
 
 * Fixed a bug that would cause tap to be detected later than it should. The value is the same, but the toolhead was moving more than it needed to be.
