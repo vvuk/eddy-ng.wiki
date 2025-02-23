@@ -68,10 +68,10 @@ You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk
 A printer running recent Klipper (using Python 3.x).
 
 This should work on any LDC1612-based Eddy current probe. It has been tested:
-  * BTT Eddy Duo (Note: CAN not tested, but should work)
-  * BTT Eddy Coil
-  * Cartographer (v3) (Note: CAN not tested, but should work)
-  * Mellow FLY
+  * BTT Eddy Duo (USB/CAN)
+  * BTT Eddy Coil (I2C)
+  * Cartographer (v3) (USB/CAN)
+  * Mellow FLY (USB/CAN)
 
 It should work with any LDC1612-based probe (Cartographer, Mellow Fly Pro, etc.) with additional configuration, some of which will need to be made in the code and some that can be made in config files.
 
@@ -177,7 +177,6 @@ sensor_type: ldc1612
 # Eddy USB/Duo values below. For Eddy Coil, replace these two with mcu/bus for your setup.
 i2c_mcu: eddy
 i2c_bus: i2c0f
-samples_per_second: 500 # 250 by default
 x_offset: # INSERT VALUE FOR YOUR PROBE POSITION
 y_offset: # INSERT VALUE FOR YOUR PROBE POSITION 
 ```
@@ -191,7 +190,9 @@ There are also a number of added macros in the stock BTT Eddy files are not need
 
 _Note: Cartographer hardware support has only been lightly tested! Please report back with how it goes for you._
 
-You'll need to build and flash your Cartographer with a Klipper firmware build from this repo. Select `STM32` -> `STM32F042`, `8kb flash offset`, `24MHz reference clock`. Under "Optional features", disable everything except for ldc1612. Run `make`, then `make flash FLASH_DEVICE=/dev/serial/by-id/...Cartographer...`. You can go back to the original Cartographer firmware by [following the Cartographer instructions](https://docs.cartographer3d.com/cartographer-probe/firmware).
+Building for Cartographer hardware requires additional files not present in the `eddy-ng` repo. Specifically, you'll need the changes in the src/stm32 directory in [this commit](https://github.com/vvuk/klipper/commit/b17c55ed7c0ac5caaffd09b0c6c3596290082367). (If that doesn't mean anything to you, apologies -- proper support/integration will show up soon.)
+
+You'll need to build and flash your Cartographer with a new Klipper firmware build. Select `STM32` -> `STM32F042`, `8kb flash offset`, `24MHz reference clock`. Under "Optional features", disable everything except for ldc1612. Run `make`, then `make flash FLASH_DEVICE=/dev/serial/by-id/...Cartographer...`. You can go back to the original Cartographer firmware by [following the Cartographer instructions](https://docs.cartographer3d.com/cartographer-probe/firmware).
 
 Sample Cartographer configuration:
 
@@ -203,7 +204,6 @@ restart_method: command
 
 [probe_eddy_ng btt_eddy]
 sensor_type: cartographer
-samples_per_second: 500 # 250 by default
 i2c_mcu: carto
 i2c_bus: i2c1_PB6_PB7
 x_offset: ...
@@ -415,10 +415,10 @@ There are two ways that tap is calculated: one on the sensor itself, and a secon
 With XYZ homed, try:
 
 ```
-PROBE_EDDY_NG_TAP TARGET_Z=-0.150 THRESHOLD=250 SAMPLES=1
+PROBE_EDDY_NG_TAP
 ```
 
-This will make contact with your build plate (maximum contact -0.150, at a default 3mm/s; the risk of build plate or nozzle damage is minimal). If it is successful, it will set a Z-offset as well as a "tap offset", which is used for more accurate bed meshing following a tap. (Note that the defaults are: target_z=-0.250, threshold=250, samples=3, but it's helpful to experiment with one tap at a time initially.)
+This will make contact with your build plate -- maximum contact -0.250, which is the default target Z at a default 3mm/s; the risk of build plate or nozzle damage is minimal, but if you're concerned you can experiment with `TARGET_Z=-0.100`. You can also specify `SAMPLES=1` to only do one sample. If it is successful, it will set a Z-offset as well as a "tap offset", which is used for more accurate bed meshing following a tap. 
 
 This command will write out `/tmp/tap-samples.csv` on both success and failure. If you have problems, save this file and include it in a Github issue to help me diagnose.
 
