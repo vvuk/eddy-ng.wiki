@@ -642,7 +642,7 @@ You can also experiment with moving the toolhead to a Z position where you have 
 
 ## Configuration
 
-The configuration options and their default values are listed here. The most up to date info can be found at the top of `probe_eddy_ng.py`.
+The configuration options and their default values are listed here. These configuration options go in your `[probe_eddy_ng ...]` section. Do not make changes to any python files!
 
 ### Basic Configuration
 
