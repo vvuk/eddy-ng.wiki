@@ -1,34 +1,66 @@
-# Klipper setup
+# Software Installation
 
-Clone this repository and run the install script:
+The following instructions assume a recent, clean Kalico or Klipper setup in the default locations similar to what KIAUH sets up: Klipper/Kalico as `~/klipper` (or `~/kalico`), Python venv in `~/klippy-venv`. If this is not true for your setup, you will need to adapt these instructions.
+
+## Initial Installation
+
+1. Use git to clone this repository:
 
 ```
 cd ~
 git clone https://github.com/vvuk/eddy-ng
 ```
 
-2. Run the install script:
+2. Then run the install script:
 
 ```
 cd ~/eddy-ng
 ./install.sh
 ```
 
-(If your klipper isn't installed in `~/klipper`, provide the path as the first argument, i.e. `./install.sh ~/my-klipper`.)
+(If your Kalico or Klipper isn't installed in `~/klipper`, provide the path as the first argument, i.e. `./install.sh ~/my-klipper`.)
 
-## Updating
+3. Proceed to device-specific building new firmware, flashing your device, and configuration:
+  * [BTT Eddy](BTT-Eddy.md)
+  * [Cartographer](Cartographer.md)
+  * [Mellow Fly](Mellow-Fly.md)
 
-Run a `git pull` and then run `./install.sh` again:
+## Updating `eddy-ng`
+
+Run a `git pull` and, if running Klipper, re-run the `./install.sh` again:
 
 ```
 cd ~/eddy-ng
 git pull
-./install.sh
+./install.sh # only if Klipper
 ```
 
-## Updating klipper
+After an update, it's best to rebuild and re-flash the firmware as there may be changes.
 
-If you experience problems with updating Klipper via git commands after installing, clear out the changes made first:
+## Updating Kalico or Klipper
+
+### Updating Kalico
+
+Update eddy-ng and Kalico independently with "git pull". Because Kalico includes an extension mechanism, `eddy-ng` does not need to make any changes to the Kalico source
+and so no reinstallation is necessary after updates.
+
+### Updating Klipper
+
+Because Klipper does not have an extension mechanism, the `eddy-ng` install process needs to make some changes to the Klipper files during installation.  You may want to uninstall `eddy-ng` (the source, not your configuration) from Klipper first before updating, and then re-run the install script after the update. For example:
+
+```
+# uninstall eddy-ng
+cd ~/eddy-ng
+./install.sh --uninstall
+# update Klipper
+cd ~/klipper
+git pull
+# re-install eddy-ng
+cd ~/eddy-ng
+./install.sh
+
+```
+If you experience problems with updating Klipper via git commands, you can manually clear out `eddy-ng` changes directly with:
 
 ```
 cd ~/klipper
@@ -39,12 +71,10 @@ And then update Klipper. Run `install.sh` again after updating.
 
 ## Installing `plotly` and `scipy` (highly recommended)
 
-If you install `plotly` in your klipper python venv, some very helpful graphs will be generated that can help you (and me) diagnose issues. Installing `scipy` adds more detail to the plot and allows for more filter configuration. Often this is as simple as:
+`eddy-ng` can use the `plotly` and `scipy` packages to create graphs that are helpful in diagnosing issues as well as enabling some more advanced configuration. With a standard Klipper installation, this is as simple as:
 
 ```
 ~/klippy-env/bin/pip3 install plotly scipy
 ```
 
-(You may need to modify this if your Klippy venv is in a different location.)
-
-Graphs are generated in `/tmp` -- it's handy to start a web server there by running `cd /tmp ; python3 -m http.server` so that you can just reload graphs as they're generated. This server listens on port 8000 by default, so for example a tap graph would be at `http://your-printer:8000/tap.html`
+See the [Graphs](Graphs.md) documentation for more information.

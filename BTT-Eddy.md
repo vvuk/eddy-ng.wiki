@@ -1,16 +1,43 @@
 `eddy-ng` supports the BTT Eddy well. Because of the compact size of the Eddy, it's easier to use it on many toolheads. The downside is that the compact coil size makes it more difficult to calibrate, especially for tap. However, once calibrated, it works very well.
 
-You will need to rebuild the Klipper firmware after installing `eddy-ng` and re-flash your Eddy. You can [follow the Compiling Firmware instructions here](https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware), *but skip the `git checkout master` part*.
+## Probe Installation
 
-A sample configuration is below:
+Tap functionality and accuracy of `eddy-ng` with the BTT Eddy are highly sensitive to the distance between the probe coil and the tip of the nozzle. The best success seems to be with the coil of a BTT Eddy mounted at about 2.95mm above the tip of the nozzle. This refers to the _bottom of the coil PCB_, not the bottom of the case. The case wall is about 1.2mm thick.
 
+Known good working mounts are listed below, but many others will as well.
+  * Sovol SV08 (stock toolhead)
+    * [Vlad's hacky mount](https://www.printables.com/model/1147774-sovol-sv08-btt-eddy-mount-for-tap)
+    * [Rappetor's mount (low version only)](https://www.printables.com/model/968900-sovol-sv08-btt-eddy-mount)
+    * [HVFdesigns' nice minimal SV08 mount](https://makerworld.com/en/models/972760#profileId-944824)
+
+## Software Installation
+
+1. Install `eddy-ng` by running the `install.sh` script in the `eddy-ng` repository.
+2. If you had your BTT Eddy working without eddy-ng, remove your previous configuration.
+  * Make sure to delete the `probe_eddy_current` and `temperature_probe` sections from the saved variables area at the bottom of `printer.cfg`.
+  * Delete/don't include the `eddy.cfg` file that you may be using. There are a number of macros that come from BTT's config that are not relevant and will cause problems.
+  * Delete all `probe_eddy_current`, `temperature_sensor`, `temperature_probe` sections that reference the eddy.
+3. Rebuild and flash the Klipper firmware for your BTT Eddy USB/Duo or for Eddy Coil, the MCU that it is connected to.
+  * You can [follow the Compiling Firmware instructions here](https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware), *but skip the `git checkout master` part*.
+  * For Kalico, make sure to also select "Eddy-ng" from the extras menu during `menuconfig`.
+4. Update your configuration by adding the following to `printer.cfg` or to an included file:
+
+For Eddy USB/Duo (make sure to replace the variables with appropriate values for your setup). You may
+already have a `mcu` section if you had the BTT Eddy working previously. You can keep it (and don't include
+the sample mcu section below).
 ```
-# For Eddy USB/Duo, include the mcu and temperature sensor sections.
-# Omit for Eddy Coil
 [mcu eddy]
-# Or whatever is appropriate for CAN
+# FOR USB: replace this with your serial port ID
+# FOR CANBUS: replace this with your canbus UUID
 serial: /dev/serial/by-id/usb-Klipper_rp2040_5044340310A9D51C-if00
 restart_method: command
+
+[probe_eddy_ng btt_eddy]
+sensor_type: btt_eddy
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: # INSERT VALUE FOR YOUR PROBE POSITION
+y_offset: # INSERT VALUE FOR YOUR PROBE POSITION 
 
 [temperature_sensor btt_eddy_mcu]
 sensor_type: temperature_mcu
@@ -22,21 +49,74 @@ max_temp: 100
 sensor_type: Generic 3950
 sensor_pin: eddy:gpio26
 
-# For all Eddy (USB/Duo/Coil)
+```
+
+For Eddy Coil (make sure to replace the variables with appropriate values for your setup):
+```
 [probe_eddy_ng btt_eddy]
 sensor_type: btt_eddy
-# Eddy USB/Duo values below. For Eddy Coil, replace these two with mcu/bus for your setup.
-i2c_mcu: eddy
-i2c_bus: i2c0f
+i2c_mcu: # INSERT YOUR MCU NAME
+i2c_bus: # INSERT YOUR MCU I2C BUS NAME
 x_offset: # INSERT VALUE FOR YOUR PROBE POSITION
 y_offset: # INSERT VALUE FOR YOUR PROBE POSITION 
 ```
 
-## Updating from stock Klipper/Eddy support
+Then proceed to calibration.
 
-If you are moving from an existing BTT Eddy setup, you will need to comment out/remove your `probe_eddy_current` section. Make sure to also remove the `probe_eddy_current` section from the saved_variables section at the end of `printer.cfg`. (If you don't, Klipper will give errors about missing required config options.)
+## Going back to the Klipper BTT Eddy support
 
-Also, I recommend changing your `temperature_probe btt_eddy` section to `temperature_sensor`. `temperature_probe` provides no value with eddy-ng.
+1. Run `./install.sh --uninstall`
+2. Restore your previous eddy config
+3. Re-build and re-flash Klipper
 
-There are also a number of added macros in the stock BTT Eddy files are not needed, and will cause problems. Comment them out. Or, better yet, create a new `eddy-ng.cfg` configuration file create a setup from scratch as above. This will make it easy for you to switch back and forth, so that you can quickly go back to the previous eddy setup if things don't work for you.
+## Drive Current Configuration
+
+(You can skip this explanation and jump down to commands to run to try to fine tune, but the explanation helps understand what's going on!)
+
+The LDC1612's "drive current" setting controls the amount of current supplied to the LDC sensor's inductor. This directly affects the sensor's oscillation amplitude and sensitivity. A higher drive current leads to stronger oscillations, and may be necessary to overcome oscillation damping caused by stronger Eddy currents when the sensor is close to the target.
+
+The design of the sensor coil heavy influences both the drive current necessary and the sensor resolution. The BTT Eddy in particular may need lots of adjustment for a working configuration, while other probes should work fine after SETUP.
+
+At some distances both too close and too far from the target, the LDC chip will see either too high amplitudes or too low amplitudes for detection. These will result in no sensor data being provided, and the sensor won't be usable in that range. _The offset of the sensor coil from the toolhead also influences this_ --- ultimately it's the distance between the sensor coil and the conductor that matters, but we care about the final distance between the toolhead and the bed.
+
+For homing, the sensor needs to provide data from *~5mm down to ~1mm* of toolhead-to-bed distance. Because the Z axis isn't homed at this point, for homing to succeed, the sensor needs to move first through the detected height given by adding `home_trigger_height` (default 2.0) and `home_trigger_safe_start_offset` (default 1.0). Calibration needs to succed at 1.0mm above this range. So, with default settings, calibration must succeed in the 4mm down to 1mm range.
+
+For tap, the sensor needs to provide data from *~3mm down to ~-0.250mm (i.e. pressing into the bed)*. The tap start height is configurable via `tap_start_z`, or via the `START_Z` parameter to the tap command. For example, if your sensor can only reliably provide data from 2.9mm down to -0.250mm, you can set `tap_start_z` to 2.9.
+
+Sometimes, these ranges can be handled better with different drive current settings. The configuration `reg_drive_current` is the drive current used for homing. `tap_drive_current` is used for tap, and defaults to `reg_drive_current` if not set.
+
+> Running calibration will default to the `reg_drive_current` value. But if `tap_drive_current` is different, you need to calibrate that value as well by running `PROBE_EDDY_NG_CALIBRATE DRIVE_CURRENT=[value]`.
+
+### Figuring out appropriate drive current settings
+
+With the probe about 10mm off the bed `LDC_NG_CALIBRATE_DRIVE_CURRENT CHIP=[your chip name]` (e.g. `btt_eddy`) can give a good starting point. This will vary significantly with the type of sensor --- BTT Eddy will have a different base drive current than a Cartographer.
+
+If you are seeing `No samples received` errors or `Sensor error` during homing or tapping, verify your drive current settings. Use:
+
+```
+PROBE_EDDY_NG_TEST_DRIVE_CURRENT
+```
+
+This command takes three arguments:
+* `DRIVE_CURRENT` -- the drive current to test. Defaults to `reg_drive_current` if not specified.
+* `Z_MAX` -- what Z to start sampling at. Defaults to `calibration_z_max` (5.0)
+* `Z_TARGET` -- what Z to move down to while sampling. Defaults to 0.010
+
+At the end, it will print the minimum and maximum Z value where samples were received. This may be a smaller range than Z_MAX..Z_TARGET -- with your sensor mounted at the position it's in, that's the (toolhead Z) range at which samples can be detected.
+
+You can try with a higher drive current, for example `PROBE_EDDY_NG_TEST_DRIVE_CURRENT DRIVE_CURRENT=16` if your default setting is 15. You can also try with a lower value. It's not recommended to increase the drive current by more than a few steps. (The values range from 0..31, and the actual current is given in the LDC1612 datasheet.)
+
+If you are unable to find a good drive current for both homing and tap operations, your remaining option is to move the sensor higher or lower relative to the nozzle.
+
+You can also experiment with moving the toolhead to a Z position where you have problems, and then using the low-level `PROBE_EDDY_NG_STATUS` command to look at the low-level status of the sensor. You may need to run this a few times to capture an up-to-date error. You can also change the current drive current via `LDC_NG_SET_DRIVE_CURRENT CHIP=[your chip] VAL=xx`.
+
+### That's too many words
+
+1. Move the toolhead to approximately 10mm off the bed. (Note: if you are unable to home Z at all, do a manual Z home first.)
+2. Run `LDC_NG_CALIBRATE_DRIVE_CURRENT CHIP=[your chip name]` (your chip name is the `...` part of `[probe_eddy_ng ...]` in your config)
+3. Take note of the value it shows.
+4. Run `PROBE_EDDY_NG_TEST_DRIVE_CURRENT DRIVE_CURRENT=[that value]`. Take note of the height range. If it includes the 1mm..4mm range, this is a good drive current for homing. Set `reg_drive_current: ...` to this value in your config. If the height goes all the way down to 0.0xx, this should be a good drive current for tap operations as well. In that case, stop here. If it doesn't go down to 0.0xx, continue.
+5. If the range that's returned is higher than the range needed for home and/or tap, run again with `DRIVE_CURRENT=` 1 higher than previously. If the range returned is lower, run with 1 lower.
+6. Try to find an appropriate drive current for homing and tapping. When you find a drive current for tap that's different than the homing one, set `tap_drive_current: ...` in the config.
+7. If you're unable, consider moving the sensor higher or lower.
 
