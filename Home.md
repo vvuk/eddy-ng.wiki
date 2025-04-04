@@ -9,7 +9,7 @@ _eddy-ng_ improves the Eddy current probe support in Kalico and Klipper to add a
 
 There will be nozzle-to-bed contact during step 2. The maximum limit of this contact is configurable; by default, it is _at most_ z=-0.250 (relative to the homing zero position). This is not any worse than homing and then and stepping Z down one notch too far. Successful taps will stop as soon as tap is detected and will usually not go below -0.100 or so, often much closer to the true tap position.
 
-> 🛑 Make sure that you read the "quad_gantry_level"/"z_tilt_adjust" sections in the [safety configuration](Macros-Safety.md] section. Failure to set this up can cause your toolhead to crash into your build plate during these operations!
+> 🛑 Make sure that you read the "quad_gantry_level"/"z_tilt_adjust" sections in the [[safety configuration|Macros-Safety]] section. Failure to set this up can cause your toolhead to crash into your build plate during these operations!
 
 If you are using Klipper, because Klipper does not provide any easy extension or add-on mechanism _you will need to be comfortable adding new files to your Klipper installation, building and flashing the Klipper firmware to your devices, and editing your printer configuration._ If your current version of Klipper is too old, you may need to move to a newer version which may require updating the rest of your devices. _Your Klipper installation will also show as "dirty" after this installation._ 
 
@@ -37,28 +37,28 @@ You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk
 
 It should work with other probes with additional configuration, some of which will need to be made in the code and some that can be made in config files.
 
-## [Installation](Installtion.md)
+## [[Installation|Installation]]
 
-## [Important Safety Configuration](Macros-Safety.md)
+## [[Important Safety Configuration|Macros-Safety]]
 
 ## Probe setup
 
-* [BTT Eddy](BTT-Eddy.md)
-* [Cartographer](Cartographer.md)
-* [Mellow Fly](Mellow-Fly.md)
+* [[BTT Eddy|BTT-Eddy]]
+* [[Cartographer|Cartographer]]
+* [[Mellow Fly|Mellow-Fly]]
 * Other LDC1612 probes
 
-## [Calibration and Homing](Calibration.md)
+## [[Calibration and Homing|Calibration]]
 
-## [Tap Configuration](Tap.md)
+## [[Tap Configuration|Tap]]
 
-## [Suggested Macros](Macros.md)
+## [[Suggested Macros|Macros]]
 
-## [FAQ and Troubleshooting](FAQ.md)
+## [[FAQ and Troubleshooting|FAQ]]
 
-## [Command Reference](Command_Reference.md)
+## [[Command Reference|Command_Reference]]
 
-## [Configuration Reference](Configuration_Reference.md)
+## [[Configuration Reference|Configuration_Reference]]
 
 --------
 
