@@ -21,7 +21,7 @@ cd ~/eddy-ng
 (If your Kalico or Klipper isn't installed in `~/klipper`, provide the path as the first argument, i.e. `./install.sh ~/my-klipper`.)
 
 3. Proceed to device-specific building new firmware, flashing your device, and configuration:
-  * [[BTT Eddy|BTT-Eddy]]
+  * [[BTT Eddy]]
   * [[Cartographer]]
   * [[Mellow Fly]]
 
