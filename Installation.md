@@ -21,9 +21,9 @@ cd ~/eddy-ng
 (If your Kalico or Klipper isn't installed in `~/klipper`, provide the path as the first argument, i.e. `./install.sh ~/my-klipper`.)
 
 3. Proceed to device-specific building new firmware, flashing your device, and configuration:
-  * [BTT Eddy](BTT-Eddy.md)
-  * [Cartographer](Cartographer.md)
-  * [Mellow Fly](Mellow-Fly.md)
+  * [[BTT Eddy|BTT-Eddy]]
+  * [[Cartographer]]
+  * [[Mellow Fly]]
 
 ## Updating `eddy-ng`
 
@@ -77,4 +77,4 @@ And then update Klipper. Run `install.sh` again after updating.
 ~/klippy-env/bin/pip3 install plotly scipy
 ```
 
-See the [Graphs](Graphs.md) documentation for more information.
+See the [[Graphs]] documentation for more information.
