@@ -89,18 +89,13 @@ Sometimes, these ranges can be handled better with different drive current setti
 
 ### Figuring out appropriate drive current settings
 
-With the probe about 10mm off the bed `LDC_NG_CALIBRATE_DRIVE_CURRENT CHIP=[your chip name]` (e.g. `btt_eddy`) can give a good starting point. This will vary significantly with the type of sensor --- BTT Eddy will have a different base drive current than a Cartographer.
-
-If you are seeing `No samples received` errors or `Sensor error` during homing or tapping, verify your drive current settings. Use:
+Always start with automatic calibration via `PROBE_EDDY_NG_SETUP`. You should hopefully be able to set least set up homing easily enough. Then, if you are having trouble setting up an appropriate configuration for tap, especially under print temperatures, you can use `PROBE_EDDY_NG_TEST_DRIVE_CURRENT` to see what the valid height range is for the sensor at that drive current setting.
 
 ```
-PROBE_EDDY_NG_TEST_DRIVE_CURRENT
+PROBE_EDDY_NG_TEST_DRIVE_CURRENT DRIVE_CURRENT=x
 ```
 
-This command takes three arguments:
-* `DRIVE_CURRENT` -- the drive current to test. Defaults to `reg_drive_current` if not specified.
-* `Z_MAX` -- what Z to start sampling at. Defaults to `calibration_z_max` (5.0)
-* `Z_TARGET` -- what Z to move down to while sampling. Defaults to 0.010
+Where `x` is the drive current value you want to test. Start by looking at your homing value +1 or +2.
 
 At the end, it will print the minimum and maximum Z value where samples were received. This may be a smaller range than Z_MAX..Z_TARGET -- with your sensor mounted at the position it's in, that's the (toolhead Z) range at which samples can be detected.
 
@@ -112,11 +107,10 @@ You can also experiment with moving the toolhead to a Z position where you have 
 
 ### That's too many words
 
-1. Move the toolhead to approximately 10mm off the bed. (Note: if you are unable to home Z at all, do a manual Z home first.)
-2. Run `LDC_NG_CALIBRATE_DRIVE_CURRENT CHIP=[your chip name]` (your chip name is the `...` part of `[probe_eddy_ng ...]` in your config)
-3. Take note of the value it shows.
+1. Run `PROBE_EDDY_NG_SETUP`.
+2. If succeeds, test tap at print temperatures. If it succeeds, you're done.
+3. If SETUP fails, or if tap fails, test drive current values higher than what SETUP found using... 
 4. Run `PROBE_EDDY_NG_TEST_DRIVE_CURRENT DRIVE_CURRENT=[that value]`. Take note of the height range. If it includes the 1mm..4mm range, this is a good drive current for homing. Set `reg_drive_current: ...` to this value in your config. If the height goes all the way down to 0.0xx, this should be a good drive current for tap operations as well. In that case, stop here. If it doesn't go down to 0.0xx, continue.
 5. If the range that's returned is higher than the range needed for home and/or tap, run again with `DRIVE_CURRENT=` 1 higher than previously. If the range returned is lower, run with 1 lower.
-6. Try to find an appropriate drive current for homing and tapping. When you find a drive current for tap that's different than the homing one, set `tap_drive_current: ...` in the config.
-7. If you're unable, consider moving the sensor higher or lower.
-
+6. Try to find an appropriate drive current for tap (or homing if that isn't setup). When you find a drive current for tap that's different than the homing one, set `tap_drive_current: ...` in the config.
+7. If you're unable, consider moving the sensor physically higher or lower.
