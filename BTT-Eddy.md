@@ -69,9 +69,15 @@ Then proceed to calibration.
 2. Restore your previous eddy config
 3. Re-build and re-flash Klipper
 
-## Drive Current Configuration
+## Calibration
+
+Jump to [[Calibration]] to continue.
+
+## BTT Eddy Specific Drive Current Troubleshooting
 
 (You can skip this explanation and jump down to commands to run to try to fine tune, but the explanation helps understand what's going on!)
+
+The BTT Eddy is small, which is a plus, but it has a coil design that causes problems under higher temperatures or close to metal surfaces. This can be counteracted by tweaking the "drive current" applied to the coil. Automatic [[calibration]] will often find the necessary values, but if it doesn't, you can manually tweak them.
 
 The LDC1612's "drive current" setting controls the amount of current supplied to the LDC sensor's inductor. This directly affects the sensor's oscillation amplitude and sensitivity. A higher drive current leads to stronger oscillations, and may be necessary to overcome oscillation damping caused by stronger Eddy currents when the sensor is close to the target.
 
