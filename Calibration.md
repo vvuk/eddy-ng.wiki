@@ -16,7 +16,7 @@ Last coil value: 3189314.38 (-infmm) raw: 0x4409e8b
 ```
 or `status: 0x0`, everything is fine. If you see `0xffffffff` or similar, there is a communication issue with the sensor. Look at your klippy logs for clues and check your wiring and configuration.
 
-## Homing Calibration
+## Automatic Calibration
 
 The sensor must be calibrated before it can be used for homing or tapping.
 
@@ -42,7 +42,7 @@ If everything succeeds, jump down to "Post Calibration" below. Otherwise, you ma
 
 ## Manual Calibration
 
-The sensor must be calibrated before it can be used for homing or tapping.
+If automatic calibration fails, or you want to calibrate with different parameters than what is automatically selected, you can do manual calibration.
 
 Start by homing XY:
 ```
