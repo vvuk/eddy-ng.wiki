@@ -17,7 +17,7 @@ Kalico (a fork of Klipper) better supports add-ons, with easier installation and
 
 ### Support this work
 
-If you find this work useful, please consider supporting me by [~buying me a coffee~ supporting my Aliexpress habit](https://www.buymeacoffee.com/vvuk). This work is done in my free time and I appreciate the support!
+If you find this work useful, please consider supporting me by [~buying me a coffee~ supporting my Aliexpress habit](https://ko-fi.com/vvuk). This work is done in my free time and I appreciate the support!
 
 ### Questions, Discussion, Help
 
