@@ -56,7 +56,7 @@ The default tap mode is `butter`, which uses a Butterworth filter to accurately 
 
 ### Tap Graph
 
-If you install Plotly, you will also have `/tmp/tap.html` that you can look at:
+If you install Plotly _and_ you have `write_tap_plot: true` (and optionally `write_every_tap_plot: true`) set in your config _or_ you pass `PLOT=1` or `PLOT=2` to the `TAP` command, you will also have `/tmp/tap.html` or `/tmp/tap-#.html` (where # is the sample number) that you can look at:
 
 ![good-tap-graph](https://hackmd.io/_uploads/Sy4yNFVPJe.png)
 
