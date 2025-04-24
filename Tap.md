@@ -28,7 +28,7 @@ After a successful tap, you should verify two things:
 
 First, check that `Z=0.0` feels reasonable. Put a piece of paper under the toolhead and manually move it down to 0 (or start at 0.5 and step down by 0.1). If everything worked well, there will be a good amount of friction.
 
-If it's too much friction, or too little, run a few more taps. If the detection looks consistent, you can try to set `tap_adjust_z` to add a constant value. You can experiment with changing this value at runtime: `PROBE_EDDY_NG_SET_TAP_ADJUST VALUE=0.050`, then run `PROBE_EDDY_NG_TAP` again (see "Adjusting Tap Z" just below). The default tap setup does a maximum of 5 taps, looking for any 3 to have a standard deviation of 0.025 or less, and then takes the average of the 3. All of those values are configurable.
+If it's too much friction, or too little, run a few more taps. If the detection looks consistent, you can try to set `tap_adjust_z` to add a constant value. You can experiment with changing this value at runtime: `PROBE_EDDY_NG_SET_TAP_ADJUST_Z VALUE=0.050`, then run `PROBE_EDDY_NG_TAP` again (see "Adjusting Tap Z" just below). The default tap setup does a maximum of 5 taps, looking for any 3 to have a standard deviation of 0.025 or less, and then takes the average of the 3. All of those values are configurable.
 
 You can also look at the tap graph and see if tap detection looks early or late.
 
