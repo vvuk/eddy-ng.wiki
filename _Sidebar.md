@@ -3,7 +3,7 @@
 - [Home](Home)
 - [1. Installation](Installation)
 - [2. Macros Safety](Macros-Safety)
-- 3. Probe Types
+- [3. Probe Types]()
   - [3.1. BTT Eddy](BTT-Eddy)
   - [3.2. Cartographer](Cartographer)
   - [3.3. Mellow Fly](Mellow-Fly)
