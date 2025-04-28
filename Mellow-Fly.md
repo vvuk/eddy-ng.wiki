@@ -39,7 +39,7 @@ Replace `<your_fly_board_can_uuid>` with the UUID you retrieved using `canbus_qu
 
 ### Temperature Sensor Setup
 
-Set up the onboard thermistor (useful for monitoring the toolboard temperature):
+Set up the LDC1612 onboard thermistor like this:
 
 ```ini
 [temperature_sensor fly_eddy]
@@ -47,7 +47,7 @@ sensor_type: Generic 3950
 sensor_pin: SHT36:gpio28
 ```
 
-- This uses the GPIO28 pin on the Fly board.
+- Pin GPIO28 is for the thermistor that is located on the LDC itself.
 - Adjust thermistor settings if a different sensor is connected.
 
 ---
