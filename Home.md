@@ -37,28 +37,5 @@ You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk
 
 It should work with other probes with additional configuration, some of which will need to be made in the code and some that can be made in config files.
 
-## [[Installation|Installation]]
-
-## [[Important Safety Configuration|Macros-Safety]]
-
-## Probe setup
-
-* [[BTT Eddy|BTT-Eddy]]
-* [[Cartographer|Cartographer]]
-* [[Mellow Fly|Mellow-Fly]]
-* Other LDC1612 probes
-
-## [[Calibration and Homing|Calibration]]
-
-## [[Tap Configuration|Tap]]
-
-## [[Suggested Macros|Macros]]
-
-## [[FAQ and Troubleshooting|FAQ]]
-
-## [[Command Reference|Command_Reference]]
-
-## [[Configuration Reference|Configuration_Reference]]
-
 --------
 
