@@ -1,132 +1,87 @@
 Mellow toolboards such as the SHT36 are supported by `eddy-ng`. These "Pro" versions have a built-in LDC1612 sensor and connect via USB or CAN.
 
-## Hardware setup
+## Preface
 
-The Mellow Fly sensor board should be mounted 5–6mm above the nozzle.
+This guide assumes that you already have your CANBus network working and your toolboard connected via CAN.
 
-## Software setup
+If you do not yet have CANBus set up, please refer to the CANBus setup guide:  
+👉 [Esoterical CANBus Getting Started Guide](https://canbus.esoterical.online/Getting_Started.html)
 
-To set up your Mellow Fly board and CANBus communication, follow the steps in this order:
-
----
-
-### 1. Prepare CANBus Networking
-
-Follow the CANBus setup instructions here:  
-👉 [Getting Started — CANBus Networking on the Host](https://canbus.esoterical.online/Getting_Started.html)
-
-Summary:
-- Enable `systemd-networkd`:
-  ```bash
-  sudo systemctl enable systemd-networkd
-  sudo systemctl start systemd-networkd
-  ```
-- Disable wait-online service to speed up boot:
-  ```bash
-  sudo systemctl disable systemd-networkd-wait-online.service
-  ```
-- Configure CAN transmit queue length:
-  ```bash
-  echo -e 'SUBSYSTEM=="net", ACTION=="add", KERNEL=="can*", ATTR{tx_queue_len}="128"' | sudo tee /etc/udev/rules.d/10-can.rules
-  ```
-- Set up the `can0` interface at 1M baud:
-  ```bash
-  echo -e "[Match]\nName=can*\n\n[CAN]\nBitRate=1000000\nRestartSec=0.1s\n\n[Link]\nRequiredForOnline=no" | sudo tee /etc/systemd/network/25-can.network
-  ```
-- Reboot the host:
-  ```bash
-  sudo reboot now
-  ```
-
-Make sure you have proper 120Ω termination resistors at each end of your CANBus!
+This documentation only covers `eddy-ng` specific setup and configuration for the Mellow Fly SHT36 board.
 
 ---
 
-### 2. (If Needed) Set Up a Dedicated USB-CAN Adapter
+## Hardware Setup
 
-If your host (e.g., Raspberry Pi) has no onboard CAN, install a USB CAN bridge following:  
-👉 [Dedicated USB CAN Device Setup](https://canbus.esoterical.online/Dedicated_USB_Can_Device.html)
-
-Supported adapters include BTT U2C, Makerbase UTC, Mellow UTOC, etc.
+- Mount the Mellow Fly sensor board approximately 5–6mm above the nozzle.
+- Ensure proper cable routing to minimize electrical noise on signal and sensor lines.
 
 ---
 
-### 3. Flash Your Mainboard (If You Need a CAN Bridge)
+## Software Setup
 
-If your mainboard is acting as the CAN bridge (for example an Octopus), you must flash it first:  
-👉 [Mainboard Flashing Instructions](https://canbus.esoterical.online/mainboard_flashing.html)
-
-Otherwise, skip this step if using a separate USB-CAN adapter.
+Once your toolboard is connected via CAN and flashed with appropriate firmware, configure the following components in your `printer.cfg`:
 
 ---
 
-### 4. Flash the Mellow Fly SHT36v3 Toolhead
+### MCU Definition
 
-Follow the detailed toolhead flashing instructions here:  
-👉 [Toolhead Flashing Instructions](https://canbus.esoterical.online/toolhead_flashing.html)
-
-And specifically for the Mellow Fly SHT36v3 hardware:  
-👉 [Mellow Fly SHT36v3 Flashing Guide](https://canbus.esoterical.online/toolhead_flashing/common_hardware/Mellow%20Fly%20SHT36v3/README.html)
-
-Summary:
-- Use USB first to flash firmware.
-- Enter DFU mode (BOOT + RESET buttons).
-- Build Klipper firmware with:
-  - **Microcontroller Architecture**: `STM32G0B1`
-  - **Processor model**: Match your MCU (e.g., `STM32G0B1RE`)
-  - **Communication Interface**: Start with **USB**.
-- Flash using:
-  ```bash
-  make flash
-  ```
-- After flash, find your CAN UUID:
-  ```bash
-  ~/klipper/scripts/canbus_query.py can0
-  ```
-
----
-
-### 5. Finalize Configuration
-
-Follow the final steps after flashing:  
-👉 [Final Steps Guide](https://canbus.esoterical.online/Final_Steps.html)
-
-Summary:
-- Add your toolboard's CAN UUID to `printer.cfg`
-- Verify Klipper detects the board
-- Confirm communication stability
-
----
-
-### 6. Example Toolhead Configuration
-
-Use the configuration from Mellow official docs:  
-👉 [Fly-SHT36 Official Config](https://mellow.klipper.cn/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/cfg)
-
-Example:
+Define your Mellow Fly board as a CAN-connected MCU:
 
 ```ini
-[mcu fly_board]
+[mcu SHT36]
 canbus_uuid: <your_fly_board_can_uuid>
-
-[probe_eddy_ng mellow_eddy]
-sensor_type: mellow_fly
-i2c_mcu: fly_board
-i2c_bus: 1
-x_offset: -20
-y_offset: 5
-z_offset: 0
 ```
 
-Replace `<your_fly_board_can_uuid>` with the UUID from `canbus_query.py`.
+Replace `<your_fly_board_can_uuid>` with the UUID you retrieved using `canbus_query.py`.
+
+---
+
+### Temperature Sensor Setup
+
+Set up the onboard thermistor (useful for monitoring the toolboard temperature):
+
+```ini
+[temperature_sensor fly_eddy]
+sensor_type: Generic 3950
+sensor_pin: SHT36:gpio28
+```
+
+- This uses the GPIO28 pin on the Fly board.
+- Adjust thermistor settings if a different sensor is connected.
+
+---
+
+### Eddy Current Probe Setup
+
+Configure the eddy current sensor:
+
+```ini
+[probe_eddy_ng fly_eddy]
+sensor_type: mellow_fly
+i2c_address: 43
+i2c_mcu: SHT36
+i2c_bus: i2c1e
+x_offset: 0
+y_offset: 27.8
+i2c_speed: 4000000
+tap_target_z: -0.350
+```
+
+Explanation:
+- `sensor_type: mellow_fly` — Use the preset for the Fly SHT36 board.
+- `i2c_address: 43` — Typical address for the onboard LDC1612.
+- `i2c_mcu: SHT36` — Reference the MCU section defined above.
+- `i2c_bus: i2c1e` — The specific I2C bus used by the sensor.
+- `i2c_speed: 4000000` — Set to 4MHz I2C bus speed for best performance.
+- `tap_target_z: -0.350` — Target Z offset used for TAP emulation (fine-tuning probing).
 
 ---
 
 ## Notes
 
-The Mellow sensor generally works with a Drive Current setting of 15,
-which should be valid across the entire 0mm-15mm range. If the minimum
-valid height range is too high, this usually means the sensor is
-mounted too low. Ensure the sensor is mounted around 5–6mm above the nozzle.
+- The Mellow Fly sensor usually works reliably with a Drive Current setting of 15, covering a probe range of approximately 0–15mm.
+- If your minimum valid probe height is unusually high, double-check the sensor mounting distance. The sensor should be positioned around 5–6mm above the nozzle.
+- Ensure your CANBus network is properly terminated with 120Ω resistors at both ends for reliable operation. You should measure 60Ω across H&L when the printer is off and everything is connected.
 
 ---
