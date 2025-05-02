@@ -1,3 +1,13 @@
+### Error on startup: `"mcu 'eddy': Unknown command: ldc1612_ng_start_stop".`
+
+Your sensor device was not flashed with rebuilt firmware. Make sure you run `install.sh`, then rebuild the Klipper/Kalico firmware for your device and flash it to the device. If using Kalico, make sure you select `eddy-ng` from the "Firmware Extras" menu during `menuconfig`.
+
+(Instructions for rebuilding the firmware and flashing your device on your printer are beyond the scope of these docs.)
+
+### `Unknown command: "PROBE_EDDY_NG_TAP"` (or any other PROBE_EDDY_NG_* command)
+
+You either did not successfully run install.sh, or you do not have a `[probe_eddy_ng ..]` section in your configuration.
+
 ### Sensor errors during homing
 
 If you see errors like this:
