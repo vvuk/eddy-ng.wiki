@@ -6,13 +6,13 @@ After flashing and configuring everything, make sure that we can communicate wit
 PROBE_EDDY_NG_STATUS
 ```
 
-If you see something like:
+a few times. If you see something like:
 
 ```
 Last coil value: 3189314.38 (-infmm) raw: 0x4409e8b
   (Not calibrated) status: 0x48 UNREADCONV1 DRDY
 ```
-or `status: 0x0`, everything is fine. If you see `0xffffffff` or similar, there is a communication issue with the sensor. Look at your klippy logs for clues and check your wiring and configuration.
+then everything is fine. If you see `0xffffffff` or similar, there is a communication issue with the sensor. Look at your klippy logs for clues and check your wiring and configuration.
 
 ## Automatic Calibration
 
@@ -66,7 +66,7 @@ Calibration for drive current 26: height: 0.005 to 4.995, freq spread 2.12% (max
 
 This is a good result. On a BTT Eddy, you'll probably see `height: 0.040 to 4.995` (or some other values that don't quite go down to 0.0). That's fine.
 
-Calibration failed? Jump down to troubleshooting.
+Calibration failed? See [[FAQ & Troubleshooting]].
 
 ## Post Calibration
 

@@ -10,6 +10,15 @@ Your sensor device was not flashed with rebuilt firmware. Make sure you run `ins
 
 You either did not successfully run install.sh, or you do not have a `[probe_eddy_ng ..]` section in your configuration.
 
+## `SETUP` unable to find homing and/or tap values
+
+* If SETUP fails entirely (homing isn't set up), you will have to manually use `PROBE_EDDY_NG_CALIBRATE` to calibrate; however, try rerunning SETUP after moving the sensor.
+* If SETUP sets up homing, but fails to set up tap, you can test drive current values higher than what SETUP found using  `PROBE_EDDY_NG_TEST_DRIVE_CURRENT DRIVE_CURRENT=[that value]`. Take note of the height range.
+* For homing, you'll ideally want valid values in the entire 0mm-15mm range, but something smaller (e.g. 1mm to 10mm) is also fine. To change the homing drive current value, set `reg_drive_current: ...` to this value in your config.
+* For tap, you'll want a valid range from 0.0x to at least 4.0mm. Once that value is found, set `tap_drive_current: ...` in the config, and run `PROBE_EDDY_NG_CALIBRATE DRIVE_CURRENT=[that value]` to create a calibration profile
+* If the range that's returned is higher than the range needed for home and/or tap, run again with `DRIVE_CURRENT=` 1 higher than previously. If the range returned is lower, run with 1 lower.
+* If you're still unable to find working values, consider moving the sensor physically higher or lower. If you don't have enough range on the low end (i.e. the minimum value is too high), move the sensor 1mm higher.
+  
 # Homing and Tap FAQ
 
 ## Sensor errors during homing
@@ -25,12 +34,14 @@ This is usually caused by one of two things:
 - Eddy coil mounted at wrong offset from nozzle (either too high or to low)
 - Wrong drive current is set for coil
 
-The default drive current is 15. In some cases, some additional current can help, but it can also introduce errors in the other direction.
-See the "Drive Currents" section in this wiki. This is mostly an issue with the BTT Eddy.
+The default drive current for the BTT Eddy is 15. For other sensors (Cartographer, Mellow Fly) the value is different, and in general shouldn't change. If you are seeing this error on a non-BTT Eddy, try moving your sensor 1mm higher.
+
+For a BTT Eddy, some additional current can help, but it can also introduce errors in the other direction.
+See the "SETUP unable to find homing and/or tap values" question above, and try to find a valid DC value that's higher than what's currently selected.
 
 ## Sensor errors during tap operations
 
-These are the same cause as errors during homing, but if the errors appear only during tapping, you can increase your drive current for tap operations only. See "Drive Currents" below.
+These are the same cause as errors during homing, but if the errors appear only during tapping, you can increase your drive current for tap operations only. See the "SETUP unable to find homing and/or tap values" question above.
 
 ## Tap fails with "Probe completed movement before triggering"
 
