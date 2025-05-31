@@ -38,6 +38,8 @@ PROBE_EDDY_NG_SETUP
 
 If everything succeeds, jump down to "Post Calibration" below. Otherwise, you may need to do manual calibration. You may also need to do manual calibration if you need to choose specific drive currents if the ones chosen by setup are not appropriate.
 
+Calibration failed? See [[FAQ & Troubleshooting]]. The [[Advanced]] section also has information on drive currents that may be helpful.
+
 ## Manual Calibration
 
 If automatic calibration fails, or you want to calibrate with different parameters than what is automatically selected, you can do manual calibration.
@@ -66,8 +68,6 @@ Calibration for drive current 26: height: 0.005 to 4.995, freq spread 2.12% (max
 
 This is a good result. On a BTT Eddy, you'll probably see `height: 0.040 to 4.995` (or some other values that don't quite go down to 0.0). That's fine.
 
-Calibration failed? See [[FAQ & Troubleshooting]].
-
 ## Post Calibration
 
 If everything completes successfully, don't save yet! First, test things out:
@@ -90,9 +90,9 @@ Now, you can try homing Z.
 G28 Z
 ```
 
-If everything's good, move the toolhead down to 2mm. Run `PEPS` again: the probed height you get back should be close to 2.0, +/- 0.025mm or so. It should be most accurate in the 1mm-3mm range; try a few different positions. If it's not or somehow seems wildly off, try recalibrating.
+If everything's good, move the toolhead down to 2mm. Run `PROBE_EDDY_NG_PROBE_STATIC` again: the probed height you get back should be close to 2.0, +/- 0.025mm or so. It should be most accurate in the 1mm-3mm range; try a few different positions. If it's not or somehow seems wildly off, try recalibrating.
 
-If you get errors, e.g. `Error during homing z: Sensor error ...`, jump down to Troubleshooting.
+If you get errors, e.g. `Error during homing z: Sensor error ...`, see [[FAQ & Troubleshooting]].
 
 Now, run `SAVE_CONFIG`.
 
@@ -106,5 +106,5 @@ You should now verify a few things:
 
 3. Make sure you have `QUAD_GANTRY_LEVEL` set up according to the instructions in this document to avoid potential nozzle crashes, then check that `QUAD_GANTRY_LEVEL` succeeds.
 
-4. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed.
-
+4. `BED_MESH_CALIBRATE METHOD=rapid_scan` should succeed. (On Kalico: use `EDDYNG_BED_MESH_EXPERIMENTAL` instead until a proper integration is complete.)
+ 

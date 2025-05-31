@@ -30,10 +30,10 @@ You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk
 `eddy-ng` requires a printer running recent Kalico or Klipper (using Python >= 3.8).
 
 `eddy-ng` works with any LDC1612-based Eddy current probe. It has been tested with:
-  * BTT Eddy Duo (USB/CAN)
-  * BTT Eddy Coil (I2C)
-  * Cartographer (v3) (USB/CAN)
-  * Mellow FLY (USB/CAN)
+  * [BTT Eddy Duo (USB/CAN)](BTT-Eddy)
+  * [BTT Eddy Coil (I2C)](BTT-Eddy)
+  * [Cartographer (v3) (USB/CAN)](Cartographer)
+  * [Mellow FLY (USB/CAN)](Mellow-Fly)
 
 It should work with other probes with additional configuration, some of which will need to be made in the code and some that can be made in config files.
 
