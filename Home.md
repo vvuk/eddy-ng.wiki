@@ -21,7 +21,7 @@ If you find this work useful, please consider supporting me by [~buying me a cof
 
 ### Questions, Discussion, Help
 
-Questions? Come ask on the Sovol 3D Printers Discord, which you can find under the Discover tab in Discord -> "Sovol 3d Printers". From there, post a thread in the the "eddy-ng" forum. (There's nothing Sovol-specific in `eddy-ng`, just where all this work started!)
+Questions? Come ask on the Sovol 3D Printers Discord at `https://discord.gg/Zg45rA52G7` or via the Discover tab in Discord, then Sovol 3D Printers. From there, post a thread in the the `eddy-ng` forum. (There's nothing Sovol-specific in `eddy-ng` itself, it's just where all this work started!)
 
 You can also file issues in [this `eddy-ng` github repo](https://github.com/vvuk/eddy-ng/issues).
 
