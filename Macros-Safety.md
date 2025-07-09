@@ -23,9 +23,15 @@ There is no retraction and Z movement with eddy probes, as reading the height is
 
 ### Kalico
 
-Kalico includes "adaptive height" support for QGL, which will start the sensor up higher, and then move it down in subsequent rounds as the gantry becomes more and more aligned.
+Kalico includes "adaptive height" support for QGL, which will start the sensor up higher, and then move it down in subsequent rounds as the gantry becomes more and more aligned. Add `min_horizontal_move_z` and `adaptive_horizontal_move_z` to your `quad_gantry_level` section:
 
-TODO: config
+```
+[quad_gantry_level]
+horizontal_move_z: 10.0
+min_horizontal_move_z: 2.0
+adaptive_horizontal_move_z: true
+...  # the rest of your quad_gantry_level section
+```
 
 ### Klipper
 
@@ -35,8 +41,8 @@ However, doing a QGL at 2mm height with a highly skewed gantry is dangerous, bec
 be more than 2mm skew. To safely perform a QGL, add a macro that first performs a QGL at a higher "safe" height, and then moves down to 2mm.
 
 ```
-[bed_mesh]
-...  # the rest of your bed_mesh section
+[quad_gantry_level]
+...  # the rest of your quad_gantry_level section
 horizontal_move_z: 2.0
 
 [gcode_macro QUAD_GANTRY_LEVEL]
@@ -49,7 +55,7 @@ gcode:
     {% if not printer.quad_gantry_level.applied %}
     _QUAD_GANTRY_LEVEL horizontal_move_z=8 retry_tolerance=1      
     {% endif %}
-    # Compelte with a full QGL at the configured height
+    # Complete with a full QGL at the configured height
     _QUAD_GANTRY_LEVEL
     RESTORE_GCODE_STATE NAME=STATE_QGL
 ```
@@ -58,9 +64,15 @@ gcode:
 
 ### Kalico
 
-Kalico includes "adaptive height" support for Z Tilt Adjust, which will start the sensor up higher, and then move it down in subsequent rounds as the axis becomes more and more aligned.
+Kalico includes "adaptive height" support for Z Tilt Adjust, which will start the sensor up higher, and then move it down in subsequent rounds as the axis becomes more and more aligned. Add `min_horizontal_move_z` and `adaptive_horizontal_move_z` to your `z_tilt_adjust` section:
 
-TODO: config
+```
+[z_tilt_adjust]
+horizontal_move_z: 10.0
+min_horizontal_move_z: 2.0
+adaptive_horizontal_move_z: true
+...  # the rest of your z_tilt_adjust section
+```
 
 ### Klipper
 
@@ -68,8 +80,8 @@ Like `quad_gantry_level`, this adjustment will take place at whatever `horizonta
 
 ```
 [z_tilt_adjust]
-...  # the rest of your z_tilt_adjust section
 horizontal_move_z: 2.0
+...  # the rest of your z_tilt_adjust section
 
 [gcode_macro Z_TILT_ADJUST]
 rename_existing: _Z_TILT_ADJUST
