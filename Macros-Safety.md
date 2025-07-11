@@ -64,14 +64,14 @@ gcode:
 
 ### Kalico
 
-Kalico includes "adaptive height" support for Z Tilt Adjust, which will start the sensor up higher, and then move it down in subsequent rounds as the axis becomes more and more aligned. Add `min_horizontal_move_z` and `adaptive_horizontal_move_z` to your `z_tilt_adjust` section:
+Kalico includes "adaptive height" support for Z Tilt Adjust, which will start the sensor up higher, and then move it down in subsequent rounds as the axis becomes more and more aligned. Add `min_horizontal_move_z` and `adaptive_horizontal_move_z` to your `z_tilt` (or `z_tilt_ng`) section:
 
 ```
-[z_tilt_adjust]
+[z_tilt]
 horizontal_move_z: 10.0
 min_horizontal_move_z: 2.0
 adaptive_horizontal_move_z: true
-...  # the rest of your z_tilt_adjust section
+...  # the rest of your z_tilt section
 ```
 
 ### Klipper
@@ -79,9 +79,9 @@ adaptive_horizontal_move_z: true
 Like `quad_gantry_level`, this adjustment will take place at whatever `horizontal_move_z` is set to. If Z Tilt has not been done yet, using too low of a value may cause the toolhead to crash into the bed if there is significant skew. The following macro will first do a coarse tilt adjust, and then a fine tuned one at a more accurate level.
 
 ```
-[z_tilt_adjust]
+[z_tilt]
 horizontal_move_z: 2.0
-...  # the rest of your z_tilt_adjust section
+...  # the rest of your z_tilt section
 
 [gcode_macro Z_TILT_ADJUST]
 rename_existing: _Z_TILT_ADJUST
