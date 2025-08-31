@@ -80,6 +80,8 @@ You should see a reasonable height come back. Try homing below first before savi
 
 ## Homing
 
+> ⚠️ Homing uses the "virtual Z endstop" feature. Make sure that your z stepper's endstop is set to `endstop_pin: probe:z_virtual_endstop`, otherwise homing will not use the eddy device and you may experience a nozzle crash if there is no other functioning endstop.
+
 > ⚠️ You must have `safe_z_home` or a `homing_override` set up to move your toolhead to be over the bed before doing a Z home. The sensor needs metal underneath it, and if you try to home at 0,0 you'll have a bad time depending on the location of your sensor.*
 
 Now, you can try homing Z.
