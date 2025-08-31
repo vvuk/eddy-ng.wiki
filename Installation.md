@@ -72,7 +72,9 @@ And then update Klipper. Run `install.sh` again after updating.
 `eddy-ng` can use the `plotly` and `scipy` packages to create graphs that are helpful in diagnosing issues as well as enabling some more advanced configuration. With a standard Klipper installation, this is as simple as:
 
 ```
-~/klippy-env/bin/pip3 install plotly scipy
+~/klippy-env/bin/pip3 install plotly==5.24.1 scipy
 ```
+
+Note: there is an issue with plotly > 5.24.1. Please stick to that version for now.
 
 See the [[Graphs]] documentation for more information.
