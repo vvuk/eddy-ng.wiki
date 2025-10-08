@@ -15,6 +15,8 @@ If you are using Klipper, because Klipper does not provide any easy extension or
 
 Kalico (a fork of Klipper) better supports add-ons, with easier installation and without needing to make changes to the source.
 
+> ***Note: October 2025 -- life has gotten quite busy lately, so I've been much slower to respond to issues and make updates. Apologies, will get back to it soon!***
+
 ### Support this work
 
 If you find this work useful, please consider supporting me by [~buying me a coffee~ supporting my Aliexpress habit](https://ko-fi.com/vvuk). This work is done in my free time and I appreciate the support!
